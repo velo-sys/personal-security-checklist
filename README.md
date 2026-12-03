@@ -35,15 +35,9 @@ Ihr Fortschritt wird **in der Datei selbst** gespeichert.
 
 ### Funktionen
 
-**13 Bereiche mit 276 Punkten**, jeweils eingestuft als *Grundlegend*, *Optional* oder *Fortgeschritten*:
+**13 Bereiche mit 276 Punkten**, aufgeteilt in **Notwendig** (9 Bereiche, das sollte jede und jeder umsetzen) und **Ergänzend** (4 Bereiche, je nach Alltag); jeder Punkt ist zusätzlich als *Grundlegend*, *Optional* oder *Fortgeschritten* eingestuft:
 
-| Bereich | Bereich | Bereich |
-|---|---|---|
-| 🔑 Anmeldung & Passwörter | 🌐 Surfen im Web | 🤖 KI & Chatbots |
-| ✉️ E-Mail | 💬 Messenger | 👥 Soziale Medien |
-| 📶 Netzwerke | 📱 Smartphone & Tablet | 💻 Computer |
-| 🏠 Smart Home | 💳 Finanzen | 🧠 Faktor Mensch |
-| 🔒 Physische Sicherheit | | |
+![Die 13 Bereiche, aufgeteilt in Notwendig und Ergänzend](docs/bereiche.png)
 
 **Außerdem:**
 
@@ -123,15 +117,9 @@ A single HTML file with more than 260 tips to secure your digital life and prote
 
 ### Features
 
-**13 sections with 276 items**, each rated *Essential*, *Optional* or *Advanced*:
+**13 sections with 276 items**, split into **Necessary** (9 sections everyone should do) and **Supplementary** (4 sections, depending on your life); every item is also rated *Essential*, *Optional* or *Advanced* (screenshot shows the German interface, English is one click away):
 
-| Section | Section | Section |
-|---|---|---|
-| 🔑 Authentication | 🌐 Web Browsing | 🤖 AI & Chatbots |
-| ✉️ Email | 💬 Messaging | 👥 Social Media |
-| 📶 Networks | 📱 Mobile Devices | 💻 Personal Computers |
-| 🏠 Smart Home | 💳 Personal Finance | 🧠 Human Aspect |
-| 🔒 Physical Security | | |
+![The 13 sections, split into Necessary and Supplementary](docs/bereiche.png)
 
 **On top of that:**
 

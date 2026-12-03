@@ -35,6 +35,8 @@
       writeFail: 'Speichern in die Datei ist fehlgeschlagen. Ihr Fortschritt ist weiterhin im Browser gespeichert.',
       footer: 'Basiert auf „Digital Defense“ von Alicia Sykes (CC BY 4.0), deutsche Übersetzung und Erweiterungen. Läuft komplett offline, es werden keine Daten übertragen.',
       items: 'Punkte',
+      necessary: 'Notwendig', necessaryHint: 'Das sollte jede und jeder umsetzen: Konten, Geräte, Netz, Geld und der Mensch davor.',
+      extra: 'Ergänzend', extraHint: 'Je nach Alltag: wer soziale Medien, Smart Home oder KI nutzt oder sich vor Ort absichern will.',
       sources: 'Auf dem Laufenden bleiben',
       sourcesHint: 'Offizielle Stellen mit aktuellen Warnungen und Ratgebern, dazu ein Videokanal zum Nachschlagen für Selbst-Hosting und fortgeschrittene Themen. Die Seiten öffnen sich erst beim Klick im Browser – diese Datei selbst lädt nichts aus dem Internet.',
     },
@@ -55,6 +57,8 @@
       writeFail: 'Saving to the file failed. Your progress is still stored in the browser.',
       footer: 'Based on “Digital Defense” by Alicia Sykes (CC BY 4.0), German translation and additions. Runs fully offline, no data is transmitted.',
       items: 'items',
+      necessary: 'Necessary', necessaryHint: 'What everyone should do: accounts, devices, network, money and the human in front of it.',
+      extra: 'Supplementary', extraHint: 'Depending on your life: if you use social media, smart home or AI, or want to secure things physically.',
       sources: 'Stay up to date',
       sourcesHint: 'Official German sources with current warnings and guides (in German), plus a video channel to look up self-hosting and advanced topics. Pages only open in your browser when you click – this file itself loads nothing from the internet.',
     },
@@ -304,18 +308,25 @@
       var st = stats(allItems().filter(function (i) { return i.priority === lv; }));
       return '<div class="level ' + lv + '"><div>' + esc(t(lv)) + '</div><b>' + st.pct + '%</b>' + bar(st.pct) + '</div>';
     }).join('');
-    var cards = sections().map(function (s) {
+    var card = function (s) {
       var st = stats(s.items), c = COLORS[s.color] || '#888';
       return '<a class="card" href="#/s/' + encodeURIComponent(s.slug) + '" style="--c:' + c + '">' +
         '<div class="emoji" aria-hidden="true">' + (EMOJI[s.icon] || '⭐') + '</div><div class="card-body">' +
         '<h2>' + esc(s.title) + '</h2><p>' + esc(s.description) + '</p>' +
         '<div class="meta">' + st.done + '/' + st.total + ' · ' + st.pct + '%' + (st.ignored ? ' · ' + st.ignored + ' ' + esc(t('ignoredN')) : '') + '</div>' +
         bar(st.pct, c) + '</div></a>';
+    };
+    var cards = ['necessary', 'extra'].map(function (g) {
+      var list = sections().filter(function (s) { return s.group === g; });
+      var st = stats(list.reduce(function (a, s) { return a.concat(s.items); }, []));
+      return '<section class="group ' + g + '"><div class="group-head"><h2>' + esc(t(g)) + '</h2><span class="meta">' + list.length + ' · ' +
+        st.done + '/' + st.total + ' · ' + st.pct + '%</span></div><p class="hint">' + esc(t(g + 'Hint')) + '</p>' +
+        '<div class="grid">' + list.map(card).join('') + '</div></section>';
     }).join('');
     return '<section class="hero"><h1>' + esc(t('title')) + '</h1><p>' + esc(t('subtitle')) + '</p></section>' +
       '<section class="overview"><div class="panel"><h2>' + esc(t('overall')) + '</h2><p class="big">' + all.done + ' ' + esc(t('of')) + ' ' +
       all.total + ' ' + esc(t('doneItems')) + (all.ignored ? ' · ' + all.ignored + ' ' + esc(t('ignoredN')) : '') + '</p>' + bar(all.pct) +
-      '<div class="levels">' + levels + '</div></div></section><section class="grid">' + cards + '</section>' + sourcesPanel();
+      '<div class="levels">' + levels + '</div></div></section>' + cards + sourcesPanel();
   }
 
   function sourcesPanel() {

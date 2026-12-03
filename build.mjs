@@ -24,6 +24,9 @@ const itemId = (item) => item.id || item.point.toLowerCase().replace(/ /g, '-');
 const RANK = { essential: 0, optional: 1, advanced: 2 };
 const byPriority = (a, b) => (RANK[a.priority] ?? 9) - (RANK[b.priority] ?? 9);
 
+// Section groups on the start page: what everyone should do first, and what adds on top.
+const NECESSARY = ['authentication', 'web-browsing', 'email', 'messaging', 'networks', 'mobile-devices', 'personal-computers', 'personal-finance', 'human-aspect']
+
 const load = (file) =>
   yaml.load(readFileSync(join(root, file), 'utf8')).map((s) => ({
     slug: s.slug,
@@ -31,6 +34,7 @@ const load = (file) =>
     description: s.description,
     icon: s.icon,
     color: s.color,
+    group: NECESSARY.includes(s.slug) ? 'necessary' : 'extra',
     intro: md(s.intro),
     links: (s.softwareLinks || []).map((l) => ({ title: l.title, url: l.url })),
     items: s.checklist.map((i) => ({

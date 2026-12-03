@@ -130,3 +130,8 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2re
   .top, .filters, .ignore, .back, footer { display: none; }
   body { background: #fff; color: #000; }
 }
+
+.group { margin-bottom: 1.5rem; }
+.group-head { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
+.group-head h2 { margin: 0; }
+.group .hint { color: var(--muted); font-size: .9rem;  margin: .25rem 0 .75rem; }
