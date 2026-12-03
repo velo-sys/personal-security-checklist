@@ -312,7 +312,7 @@
     var warn = save.status !== 'file' || save.needsPermission;
     return '<header class="top">' +
       (inSection ? '<a href="#/" class="iconbtn" aria-label="' + esc(t('back').replace(/^←\s*/, '')) + '" title="' + esc(t('back').replace(/^←\s*/, '')) + '">' + ICON_BACK + '</a>' : '') +
-      '<a href="#/" class="brand">🛡️ ' + esc(t('title')) + '</a>' +
+      '<a href="#/" class="brand">' + (inSection ? '' : '🛡️ ') + esc(t('title')) + '</a>' +
       '<div class="menu"><button class="iconbtn" data-act="menu" aria-expanded="' + ui.menu + '" aria-label="' + esc(t('menu')) + '" title="' + esc(t('menu')) + '">' +
       ICON_MENU + (warn ? '<span class="dot" aria-hidden="true"></span>' : '') + '</button>' +
       (ui.menu ? '<div class="dropdown"><div class="dd-status" id="save-status">' + statusHtml() + '</div>' +
