@@ -291,22 +291,37 @@
     var btn = '';
     if (save.status !== 'file' || save.needsPermission) {
       var text = save.needsPermission ? t('resume') : canWriteFile ? t('save') : t('saveCopy');
-      btn = ' <button class="btn primary" data-act="save">' + esc(text) + '</button>';
+      btn = '<button class="btn primary" data-act="save">' + esc(text) + '</button>';
     }
     return '<span class="status ' + save.status + '">' + esc(label) + '</span>' + btn;
   }
-  function renderStatus() { var el = document.getElementById('save-status'); if (el) el.innerHTML = statusHtml(); }
+  function renderStatus() {
+    var el = document.getElementById('save-status'); if (el) el.innerHTML = statusHtml();
+    var b = document.querySelector('.top [data-act="menu"]'); if (!b) return;
+    var warn = save.status !== 'file' || save.needsPermission, dot = b.querySelector('.dot');
+    if (warn && !dot) b.insertAdjacentHTML('beforeend', '<span class="dot" aria-hidden="true"></span>');
+    if (!warn && dot) dot.remove();
+  }
 
+  var ICON_BACK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_MENU = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+  // Slim header: back icon (inside a section), title, and one borderless menu icon holding every option.
   function header() {
-    return '<header class="top"><a href="#/" class="brand">🛡️ ' + esc(t('title')) + '</a><div class="actions">' +
-      '<span id="save-status">' + statusHtml() + '</span>' +
-      '<button class="btn" data-act="lang">🌐 ' + esc(t('lang')) + '</button>' +
-      '<button class="btn" data-act="theme" aria-label="' + esc(t('theme')) + '" title="' + esc(t('theme')) + '">' + (state.theme === 'dark' ? '☀️' : '🌙') + '</button>' +
-      '<div class="menu"><button class="btn" data-act="menu" aria-expanded="' + ui.menu + '">⋯ ' + esc(t('menu')) + '</button>' +
-      (ui.menu ? '<div class="dropdown"><button data-act="export">' + esc(t('exportP')) + '</button>' +
+    var inSection = /^#\/s\//.test(location.hash);
+    var warn = save.status !== 'file' || save.needsPermission;
+    return '<header class="top">' +
+      (inSection ? '<a href="#/" class="iconbtn" aria-label="' + esc(t('back').replace(/^←\s*/, '')) + '" title="' + esc(t('back').replace(/^←\s*/, '')) + '">' + ICON_BACK + '</a>' : '') +
+      '<a href="#/" class="brand">🛡️ ' + esc(t('title')) + '</a>' +
+      '<div class="menu"><button class="iconbtn" data-act="menu" aria-expanded="' + ui.menu + '" aria-label="' + esc(t('menu')) + '" title="' + esc(t('menu')) + '">' +
+      ICON_MENU + (warn ? '<span class="dot" aria-hidden="true"></span>' : '') + '</button>' +
+      (ui.menu ? '<div class="dropdown"><div class="dd-status" id="save-status">' + statusHtml() + '</div>' +
+        '<button data-act="lang">🌐 ' + esc(t('lang')) + '</button>' +
+        '<button data-act="theme">' + (state.theme === 'dark' ? '☀️' : '🌙') + ' ' + esc(t('theme')) + '</button>' +
+        '<button data-act="export">' + esc(t('exportP')) + '</button>' +
         '<button data-act="import">' + esc(t('importP')) + '</button>' +
         '<button data-act="reset" class="danger">' + esc(t('reset')) + '</button></div>' : '') +
-      '</div></div></header>' + (ui.msg ? '<div class="msg" role="status">' + esc(ui.msg) + '</div>' : '');
+      '</div></header>' + (ui.msg ? '<div class="msg" role="status">' + esc(ui.msg) + '</div>' : '');
   }
 
   function home() {
@@ -378,7 +393,7 @@
     var links = s.links.length ? '<h3>' + esc(t('links')) + '</h3><ul class="links">' + s.links.map(function (l) {
       return '<li><a href="' + esc(l.url) + '" target="_blank" rel="noopener noreferrer">' + esc(l.title) + '</a></li>';
     }).join('') + '</ul>' : '';
-    return '<a class="back" href="#/">' + esc(t('back')) + '</a><article class="section" style="--c:' + c + '">' +
+    return '<article class="section" style="--c:' + c + '">' +
       '<h1><span aria-hidden="true">' + (EMOJI[s.icon] || '⭐') + '</span> ' + esc(s.title) + '</h1><div class="intro">' + s.intro + '</div>' +
       '<div class="progress-line"><b>' + st.done + ' ' + esc(t('of')) + ' ' + st.total + '</b> ' + esc(t('items')) + ' · ' + st.pct + '%' +
       (st.ignored ? ' · ' + st.ignored + ' ' + esc(t('ignoredN')) : '') + bar(st.pct, c) + '</div>' +

@@ -18,9 +18,18 @@ main { max-width: 1150px; margin: 0 auto; padding: 1rem; }
 h1, h2, h3 { line-height: 1.2; }
 
 .top {
-  position: sticky; top: 0; z-index: 5; display: flex; flex-wrap: wrap; gap: .5rem; align-items: center;
-  justify-content: space-between; padding: .6rem 1rem; background: var(--panel); border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 5; display: flex; gap: .25rem; align-items: center;
+  padding: .3rem .5rem; background: var(--panel); border-bottom: 1px solid var(--border);
 }
+.top .brand { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.iconbtn {
+  position: relative; display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem;
+  border: 0; border-radius: .5rem; background: none; color: var(--text); cursor: pointer; text-decoration: none;
+}
+.iconbtn:hover, .iconbtn:focus-visible { background: var(--panel2); }
+.iconbtn .dot { position: absolute; top: .45rem; right: .45rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--warn); }
+.dd-status { display: flex; flex-direction: column; gap: .4rem; padding: .5rem .6rem .6rem; border-bottom: 1px solid var(--border); margin-bottom: .3rem; }
+.dd-status .btn { width: 100%; }
 .brand { font-weight: 700; color: var(--text); text-decoration: none; font-size: 1.05rem; }
 .actions { display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .btn {
@@ -127,7 +136,7 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2re
   .status { display: block; width: 100%; }
 }
 @media print {
-  .top, .filters, .ignore, .back, footer { display: none; }
+  .top, .filters, .ignore, footer { display: none; }
   body { background: #fff; color: #000; }
 }
 
