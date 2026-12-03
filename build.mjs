@@ -70,7 +70,7 @@ const page = (ed, d) => `<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Persönliche Sicherheits-Checkliste – ${ed.title}</title>
+<title>Persönliche Sicherheits-Checkliste${ed.title ? ' – ' + ed.title : ''}</title>
 <style id="psc-style">${css}</style>
 </head>
 <body>
@@ -85,15 +85,27 @@ const page = (ed, d) => `<!DOCTYPE html>
 
 // Two editions from the same data: "Allgemein" for everyone (no advanced items) and "Advanced" (all items).
 // Progress is keyed by section/item, so the same browser shares it between both files.
-const EDITIONS = [
-  { id: 'basic', title: 'Allgemein', file: 'Sicherheits-Checkliste.html', levels: ['essential', 'optional'] },
-  { id: 'advanced', title: 'Advanced', file: 'Sicherheits-Checkliste-Advanced.html', levels: ['essential', 'optional', 'advanced'] },
+// Normal edition: every Essential item plus a short list of Optional items that matter for everyone (about 100);
+// the Extended edition has all items. Ids must exist (checked below).
+const NORMAL_OPTIONAL = [
+  'sign-up-for-breach-alerts', 'use-passkeys-where-available', 'avoid-using-sms-for-2fa', 'avoid-logging-in-on-someone-else’s-device',
+  'disable-web-notifications', 'disallow-location', 'disallow-camera/-microphone-access',
+  'ai-secure-account', 'don’t-connect-third-party-apps-to-your-email-account', 'verify-your-recipient',
+  'use-a-guest-network-for-guests', 'disable-wps', 'be-careful-of-phone-charging-threats', 'watch-out-for-stalkerware',
+  'use-a-firewall', "don't-use-root/admin-account-for-non-admin-tasks", 'review-application-permissions',
+  "avoid-smart-devices-you-don't-need", 'use-virtual-cards',
 ];
-const only = (levels) => Object.fromEntries(Object.entries(data).map(([lang, secs]) => [lang,
-  secs.map((s) => ({ ...s, items: s.items.filter((i) => levels.includes(i.priority)) })).filter((s) => s.items.length)]));
+const EDITIONS = [
+  { id: 'normal', title: '', file: 'Sicherheits-Checkliste.html', levels: ['essential', 'optional'],
+    keep: (i) => i.priority === 'essential' || NORMAL_OPTIONAL.includes(i.id) },
+  { id: 'extended', title: 'Erweitert', file: 'Sicherheits-Checkliste-Erweitert.html', levels: ['essential', 'optional', 'advanced'], keep: () => true },
+];
+for (const id of NORMAL_OPTIONAL) if (!flat.includes(id)) throw new Error(`NORMAL_OPTIONAL: unknown id ${id}`);
+const only = (keep) => Object.fromEntries(Object.entries(data).map(([lang, secs]) => [lang,
+  secs.map((s) => ({ ...s, items: s.items.filter(keep) })).filter((s) => s.items.length)]));
 mkdirSync(join(root, 'dist'), { recursive: true });
 for (const ed of EDITIONS) {
-  const d = only(ed.levels);
+  const d = only(ed.keep);
   const out = join(root, 'dist', ed.file);
   const html = page(ed, d);
   writeFileSync(out, html);

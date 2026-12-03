@@ -6,7 +6,7 @@
 
   var DATA = JSON.parse(document.getElementById('psc-data').textContent);
   // Edition of this file: "basic" (Allgemein, without advanced items) or "advanced" (all items). Set by build.mjs.
-  var EDITION = JSON.parse((document.getElementById('psc-edition') || { textContent: '{"id":"advanced","levels":["essential","optional","advanced"]}' }).textContent);
+  var EDITION = JSON.parse((document.getElementById('psc-edition') || { textContent: '{"id":"extended","levels":["essential","optional","advanced"]}' }).textContent);
   var LEVELS = EDITION.levels;
   var STORAGE_KEY = 'psc-offline-progress';
   var canWriteFile = typeof window.showSaveFilePicker === 'function';
@@ -22,9 +22,9 @@
 
   var T = {
     de: {
-      title: 'Persönliche Sicherheits-Checkliste', edition_basic: 'Allgemein', edition_advanced: 'Advanced',
-      edition_basic_hint: 'Die Ausgabe für alle: ohne die fortgeschrittenen Punkte. Mehr Punkte für Technikbegeisterte gibt es in der Advanced-Ausgabe.',
-      edition_advanced_hint: 'Alle Punkte, auch die fortgeschrittenen. Für den Einstieg reicht die Ausgabe „Allgemein“.',
+      title: 'Persönliche Sicherheits-Checkliste', edition_extended: 'Erweitert',
+      edition_normal_hint: 'Die wichtigsten Punkte für alle. Alle Punkte, auch die fortgeschrittenen, gibt es in der Ausgabe „Erweitert“.',
+      edition_extended_hint: 'Alle Punkte, auch die fortgeschrittenen. Für den Einstieg reicht die normale Ausgabe.',
       subtitle: 'Ihr Leitfaden, um Ihr digitales Leben abzusichern und Ihre Privatsphäre zu schützen',
       overall: 'Ihr Fortschritt', of: 'von', doneItems: 'Punkten erledigt', ignoredN: 'ignoriert',
       essential: 'Grundlegend', optional: 'Optional', advanced: 'Fortgeschritten',
@@ -46,9 +46,9 @@
       sourcesHint: 'Offizielle Stellen mit aktuellen Warnungen und Ratgebern, dazu ein Videokanal zum Nachschlagen für Selbst-Hosting und fortgeschrittene Themen. Die Seiten öffnen sich erst beim Klick im Browser – diese Datei selbst lädt nichts aus dem Internet.',
     },
     en: {
-      title: 'Personal Security Checklist', edition_basic: 'General', edition_advanced: 'Advanced',
-      edition_basic_hint: 'The edition for everyone: without the advanced items. The Advanced edition has more items for tech enthusiasts.',
-      edition_advanced_hint: 'Every item, including the advanced ones. The General edition is enough to get started.',
+      title: 'Personal Security Checklist', edition_extended: 'Extended',
+      edition_normal_hint: 'The most important items for everyone. Every item, including the advanced ones, is in the Extended edition.',
+      edition_extended_hint: 'Every item, including the advanced ones. The normal edition is enough to get started.',
       subtitle: 'Your guide to securing your digital life and protecting your privacy',
       overall: 'Your progress', of: 'of', doneItems: 'items done', ignoredN: 'ignored',
       essential: 'Essential', optional: 'Optional', advanced: 'Advanced',
@@ -330,7 +330,7 @@
         st.done + '/' + st.total + ' · ' + st.pct + '%</span></div><p class="hint">' + esc(t(g + 'Hint')) + '</p>' +
         '<div class="grid">' + list.map(card).join('') + '</div></section>';
     }).join('');
-    return '<section class="hero"><h1>' + esc(t('title')) + ' <span class="edition">' + esc(t('edition_' + EDITION.id)) + '</span></h1><p>' + esc(t('subtitle')) + '</p><p class="hint">' + esc(t('edition_' + EDITION.id + '_hint')) + '</p></section>' +
+    return '<section class="hero"><h1>' + esc(t('title')) + (EDITION.id === 'extended' ? ' <span class="edition">' + esc(t('edition_extended')) + '</span>' : '') + '</h1><p>' + esc(t('subtitle')) + '</p><p class="hint">' + esc(t('edition_' + EDITION.id + '_hint')) + '</p></section>' +
       '<section class="overview"><div class="panel"><h2>' + esc(t('overall')) + '</h2><p class="big">' + all.done + ' ' + esc(t('of')) + ' ' +
       all.total + ' ' + esc(t('doneItems')) + (all.ignored ? ' · ' + all.ignored + ' ' + esc(t('ignoredN')) : '') + '</p>' + bar(all.pct) +
       '<div class="levels">' + levels + '</div></div></section>' + cards + sourcesPanel();

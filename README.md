@@ -31,11 +31,11 @@ Eine einzige HTML-Datei mit über 260 Tipps, um Ihr digitales Leben abzusichern 
 schützen – **komplett offline**, kein Konto, kein Server, keine Verbindung ins Internet, keine Cookies.
 Ihr Fortschritt wird **in der Datei selbst** gespeichert.
 
-**Zwei Ausgaben:** [Allgemein herunterladen](../../releases/latest/download/Sicherheits-Checkliste.html) (194 Punkte, ohne die fortgeschrittenen – für alle) · [Advanced herunterladen](../../releases/latest/download/Sicherheits-Checkliste-Advanced.html) (alle 276 Punkte) · [Alle Releases](../../releases)
+[Checkliste herunterladen](../../releases/latest/download/Sicherheits-Checkliste.html) (die 100 wichtigsten Punkte – für alle) · [Erweitert herunterladen](../../releases/latest/download/Sicherheits-Checkliste-Erweitert.html) (alle 276 Punkte) · [Alle Releases](../../releases)
 
 ### Funktionen
 
-**13 Bereiche mit 276 Punkten**, aufgeteilt in **Notwendig** (9 Bereiche, das sollte jede und jeder umsetzen) und **Ergänzend** (4 Bereiche, je nach Alltag); jeder Punkt ist zusätzlich als *Grundlegend*, *Optional* oder *Fortgeschritten* eingestuft:
+**13 Bereiche**: die normale Checkliste mit den **100 wichtigsten Punkten**, die Ausgabe **Erweitert** mit allen **276 Punkten**; aufgeteilt in **Notwendig** (9 Bereiche, das sollte jede und jeder umsetzen) und **Ergänzend** (4 Bereiche, je nach Alltag); jeder Punkt ist zusätzlich als *Grundlegend*, *Optional* oder *Fortgeschritten* eingestuft:
 
 ![Die 13 Bereiche, aufgeteilt in Notwendig und Ergänzend](docs/bereiche.png)
 
@@ -74,7 +74,7 @@ Voraussetzung: Node.js 20 oder neuer.
 git clone https://github.com/velo-sys/personal-security-checklist
 cd personal-security-checklist
 npm install
-npm run build            # -> dist/Sicherheits-Checkliste.html (Allgemein) + dist/Sicherheits-Checkliste-Advanced.html
+npm run build            # -> dist/Sicherheits-Checkliste.html (100 Punkte) + dist/Sicherheits-Checkliste-Erweitert.html (alle)
 ```
 
 ### Unter der Haube
@@ -113,11 +113,11 @@ A single HTML file with more than 260 tips to secure your digital life and prote
 **fully offline**, no account, no server, no internet connection, no cookies. Your progress is saved
 **inside the file itself**.
 
-**Two editions:** [Download General](../../releases/latest/download/Sicherheits-Checkliste.html) (194 items, without the advanced ones – for everyone) · [Download Advanced](../../releases/latest/download/Sicherheits-Checkliste-Advanced.html) (all 276 items) · [All releases](../../releases)
+[Download the checklist](../../releases/latest/download/Sicherheits-Checkliste.html) (the 100 most important items – for everyone) · [Download Extended](../../releases/latest/download/Sicherheits-Checkliste-Erweitert.html) (all 276 items) · [All releases](../../releases)
 
 ### Features
 
-**13 sections with 276 items**, split into **Necessary** (9 sections everyone should do) and **Supplementary** (4 sections, depending on your life); every item is also rated *Essential*, *Optional* or *Advanced* (screenshot shows the German interface, English is one click away):
+**13 sections**: the normal checklist with the **100 most important items**, the **Extended** edition with all **276 items**; split into **Necessary** (9 sections everyone should do) and **Supplementary** (4 sections, depending on your life); every item is also rated *Essential*, *Optional* or *Advanced* (screenshot shows the German interface, English is one click away):
 
 ![The 13 sections, split into Necessary and Supplementary](docs/bereiche.png)
 
@@ -155,7 +155,7 @@ Requirements: Node.js 20 or newer.
 git clone https://github.com/velo-sys/personal-security-checklist
 cd personal-security-checklist
 npm install
-npm run build            # -> dist/Sicherheits-Checkliste.html (Allgemein) + dist/Sicherheits-Checkliste-Advanced.html
+npm run build            # -> dist/Sicherheits-Checkliste.html (100 Punkte) + dist/Sicherheits-Checkliste-Erweitert.html (alle)
 ```
 
 ### Under the hood
