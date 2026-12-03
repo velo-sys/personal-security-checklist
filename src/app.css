@@ -27,6 +27,8 @@ h1, h2, h3 { line-height: 1.2; }
   border: 0; border-radius: .5rem; background: none; color: var(--text); cursor: pointer; text-decoration: none;
 }
 .iconbtn:hover, .iconbtn:focus-visible { background: var(--panel2); }
+.iconbtn.icon-static { cursor: default; color: var(--accent); }
+.iconbtn.icon-static:hover { background: none; }
 .iconbtn .dot { position: absolute; top: .45rem; right: .45rem; width: .5rem; height: .5rem; border-radius: 50%; background: var(--warn); }
 .dd-status { display: flex; flex-direction: column; gap: .4rem; padding: .5rem .6rem .6rem; border-bottom: 1px solid var(--border); margin-bottom: .3rem; }
 .dd-status .btn { width: 100%; }

@@ -304,6 +304,7 @@
   }
 
   var ICON_BACK = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICON_SHIELD = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.4-3 8.3-7 9.5-4-1.2-7-5.1-7-9.5V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   var ICON_MENU = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
 
   // Slim header: back icon (inside a section), title, and one borderless menu icon holding every option.
@@ -311,8 +312,9 @@
     var inSection = /^#\/s\//.test(location.hash);
     var warn = save.status !== 'file' || save.needsPermission;
     return '<header class="top">' +
-      (inSection ? '<a href="#/" class="iconbtn" aria-label="' + esc(t('back').replace(/^←\s*/, '')) + '" title="' + esc(t('back').replace(/^←\s*/, '')) + '">' + ICON_BACK + '</a>' : '') +
-      '<a href="#/" class="brand">' + (inSection ? '' : '🛡️ ') + esc(t('title')) + '</a>' +
+      (inSection ? '<a href="#/" class="iconbtn" aria-label="' + esc(t('back').replace(/^←\s*/, '')) + '" title="' + esc(t('back').replace(/^←\s*/, '')) + '">' + ICON_BACK + '</a>'
+        : '<span class="iconbtn icon-static">' + ICON_SHIELD + '</span>') +
+      '<a href="#/" class="brand">' + esc(t('title')) + '</a>' +
       '<div class="menu"><button class="iconbtn" data-act="menu" aria-expanded="' + ui.menu + '" aria-label="' + esc(t('menu')) + '" title="' + esc(t('menu')) + '">' +
       ICON_MENU + (warn ? '<span class="dot" aria-hidden="true"></span>' : '') + '</button>' +
       (ui.menu ? '<div class="dropdown"><div class="dd-status" id="save-status">' + statusHtml() + '</div>' +
