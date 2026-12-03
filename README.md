@@ -31,7 +31,7 @@ Eine einzige HTML-Datei mit über 260 Tipps, um Ihr digitales Leben abzusichern 
 schützen – **komplett offline**, kein Konto, kein Server, keine Verbindung ins Internet, keine Cookies.
 Ihr Fortschritt wird **in der Datei selbst** gespeichert.
 
-[Datei herunterladen](../../releases/latest/download/Sicherheits-Checkliste.html) · [Alle Releases](../../releases)
+**Zwei Ausgaben:** [Allgemein herunterladen](../../releases/latest/download/Sicherheits-Checkliste.html) (194 Punkte, ohne die fortgeschrittenen – für alle) · [Advanced herunterladen](../../releases/latest/download/Sicherheits-Checkliste-Advanced.html) (alle 276 Punkte) · [Alle Releases](../../releases)
 
 ### Funktionen
 
@@ -74,7 +74,7 @@ Voraussetzung: Node.js 20 oder neuer.
 git clone https://github.com/velo-sys/personal-security-checklist
 cd personal-security-checklist
 npm install
-npm run build            # -> dist/Sicherheits-Checkliste.html
+npm run build            # -> dist/Sicherheits-Checkliste.html (Allgemein) + dist/Sicherheits-Checkliste-Advanced.html
 ```
 
 ### Unter der Haube
@@ -113,7 +113,7 @@ A single HTML file with more than 260 tips to secure your digital life and prote
 **fully offline**, no account, no server, no internet connection, no cookies. Your progress is saved
 **inside the file itself**.
 
-[Download the file](../../releases/latest/download/Sicherheits-Checkliste.html) · [All releases](../../releases)
+**Two editions:** [Download General](../../releases/latest/download/Sicherheits-Checkliste.html) (194 items, without the advanced ones – for everyone) · [Download Advanced](../../releases/latest/download/Sicherheits-Checkliste-Advanced.html) (all 276 items) · [All releases](../../releases)
 
 ### Features
 
@@ -155,7 +155,7 @@ Requirements: Node.js 20 or newer.
 git clone https://github.com/velo-sys/personal-security-checklist
 cd personal-security-checklist
 npm install
-npm run build            # -> dist/Sicherheits-Checkliste.html
+npm run build            # -> dist/Sicherheits-Checkliste.html (Allgemein) + dist/Sicherheits-Checkliste-Advanced.html
 ```
 
 ### Under the hood

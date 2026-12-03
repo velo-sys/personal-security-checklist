@@ -53,7 +53,7 @@ h1, h2, h3 { line-height: 1.2; }
 .panel { background: var(--panel); border: 1px solid var(--border); border-radius: .8rem; padding: 1rem 1.2rem; margin: 1rem 0; }
 .panel h2 { margin: 0 0 .3rem; color: var(--accent); }
 .big { font-size: 1.15rem; margin: .2rem 0 .6rem; }
-.levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; margin-top: 1rem; }
+.levels { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: .8rem; margin-top: 1rem; }
 .level { background: var(--panel2); border-radius: .6rem; padding: .6rem .8rem; }
 .level b { font-size: 1.3rem; }
 .level.essential .bar span { background: var(--ok); }
@@ -135,3 +135,5 @@ footer { text-align: center; color: var(--muted); font-size: .8rem; padding: 2re
 .group-head { display: flex; align-items: baseline; gap: .75rem; flex-wrap: wrap; }
 .group-head h2 { margin: 0; }
 .group .hint { color: var(--muted); font-size: .9rem;  margin: .25rem 0 .75rem; }
+.hero .edition { font-size: .45em; vertical-align: middle; padding: .15em .6em; border-radius: 999px; border: 1px solid currentColor; opacity: .8; }
+.hero .hint { color: var(--muted); font-size: .95rem; }

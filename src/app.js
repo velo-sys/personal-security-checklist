@@ -5,6 +5,9 @@
   'use strict';
 
   var DATA = JSON.parse(document.getElementById('psc-data').textContent);
+  // Edition of this file: "basic" (Allgemein, without advanced items) or "advanced" (all items). Set by build.mjs.
+  var EDITION = JSON.parse((document.getElementById('psc-edition') || { textContent: '{"id":"advanced","levels":["essential","optional","advanced"]}' }).textContent);
+  var LEVELS = EDITION.levels;
   var STORAGE_KEY = 'psc-offline-progress';
   var canWriteFile = typeof window.showSaveFilePicker === 'function';
 
@@ -19,7 +22,9 @@
 
   var T = {
     de: {
-      title: 'Persönliche Sicherheits-Checkliste',
+      title: 'Persönliche Sicherheits-Checkliste', edition_basic: 'Allgemein', edition_advanced: 'Advanced',
+      edition_basic_hint: 'Die Ausgabe für alle: ohne die fortgeschrittenen Punkte. Mehr Punkte für Technikbegeisterte gibt es in der Advanced-Ausgabe.',
+      edition_advanced_hint: 'Alle Punkte, auch die fortgeschrittenen. Für den Einstieg reicht die Ausgabe „Allgemein“.',
       subtitle: 'Ihr Leitfaden, um Ihr digitales Leben abzusichern und Ihre Privatsphäre zu schützen',
       overall: 'Ihr Fortschritt', of: 'von', doneItems: 'Punkten erledigt', ignoredN: 'ignoriert',
       essential: 'Grundlegend', optional: 'Optional', advanced: 'Fortgeschritten',
@@ -41,7 +46,9 @@
       sourcesHint: 'Offizielle Stellen mit aktuellen Warnungen und Ratgebern, dazu ein Videokanal zum Nachschlagen für Selbst-Hosting und fortgeschrittene Themen. Die Seiten öffnen sich erst beim Klick im Browser – diese Datei selbst lädt nichts aus dem Internet.',
     },
     en: {
-      title: 'Personal Security Checklist',
+      title: 'Personal Security Checklist', edition_basic: 'General', edition_advanced: 'Advanced',
+      edition_basic_hint: 'The edition for everyone: without the advanced items. The Advanced edition has more items for tech enthusiasts.',
+      edition_advanced_hint: 'Every item, including the advanced ones. The General edition is enough to get started.',
       subtitle: 'Your guide to securing your digital life and protecting your privacy',
       overall: 'Your progress', of: 'of', doneItems: 'items done', ignoredN: 'ignored',
       essential: 'Essential', optional: 'Optional', advanced: 'Advanced',
@@ -304,7 +311,7 @@
 
   function home() {
     var all = stats(allItems());
-    var levels = ['essential', 'optional', 'advanced'].map(function (lv) {
+    var levels = LEVELS.map(function (lv) {
       var st = stats(allItems().filter(function (i) { return i.priority === lv; }));
       return '<div class="level ' + lv + '"><div>' + esc(t(lv)) + '</div><b>' + st.pct + '%</b>' + bar(st.pct) + '</div>';
     }).join('');
@@ -323,7 +330,7 @@
         st.done + '/' + st.total + ' · ' + st.pct + '%</span></div><p class="hint">' + esc(t(g + 'Hint')) + '</p>' +
         '<div class="grid">' + list.map(card).join('') + '</div></section>';
     }).join('');
-    return '<section class="hero"><h1>' + esc(t('title')) + '</h1><p>' + esc(t('subtitle')) + '</p></section>' +
+    return '<section class="hero"><h1>' + esc(t('title')) + ' <span class="edition">' + esc(t('edition_' + EDITION.id)) + '</span></h1><p>' + esc(t('subtitle')) + '</p><p class="hint">' + esc(t('edition_' + EDITION.id + '_hint')) + '</p></section>' +
       '<section class="overview"><div class="panel"><h2>' + esc(t('overall')) + '</h2><p class="big">' + all.done + ' ' + esc(t('of')) + ' ' +
       all.total + ' ' + esc(t('doneItems')) + (all.ignored ? ' · ' + all.ignored + ' ' + esc(t('ignoredN')) : '') + '</p>' + bar(all.pct) +
       '<div class="levels">' + levels + '</div></div></section>' + cards + sourcesPanel();
@@ -376,7 +383,7 @@
       '<div class="progress-line"><b>' + st.done + ' ' + esc(t('of')) + ' ' + st.total + '</b> ' + esc(t('items')) + ' · ' + st.pct + '%' +
       (st.ignored ? ' · ' + st.ignored + ' ' + esc(t('ignoredN')) : '') + bar(st.pct, c) + '</div>' +
       '<div class="filters"><span>' + esc(t('show')) + ':</span>' + filterBtn('all', t('all')) + filterBtn('open', t('open')) + filterBtn('done', t('completed')) +
-      '<span>' + esc(t('level')) + ':</span>' + levelBox('essential') + levelBox('optional') + levelBox('advanced') + '</div>' +
+      '<span>' + esc(t('level')) + ':</span>' + LEVELS.map(levelBox).join('') + '</div>' +
       (rows ? '<ul class="items">' + rows + '</ul>' : '<p class="empty">' + esc(t('noneMatch')) + '</p>') + links + '</article>';
   }
 

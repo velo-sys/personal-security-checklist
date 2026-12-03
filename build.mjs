@@ -64,25 +64,38 @@ if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw new Error('Closing tag
 
 const emptyProgress = { v: 1, done: {}, ignored: {}, lang: 'de', theme: 'dark', savedAt: 0 };
 
-const html = `<!DOCTYPE html>
+const page = (ed, d) => `<!DOCTYPE html>
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
-<title>Persönliche Sicherheits-Checkliste</title>
+<title>Persönliche Sicherheits-Checkliste – ${ed.title}</title>
 <style id="psc-style">${css}</style>
 </head>
 <body>
 <div id="app"><noscript>Bitte JavaScript aktivieren / Please enable JavaScript.</noscript></div>
-<script id="psc-data" type="application/json">${embed(data)}</script>
+<script id="psc-edition" type="application/json">${embed({ id: ed.id, levels: ed.levels })}</script>
+<script id="psc-data" type="application/json">${embed(d)}</script>
 <script id="psc-progress" type="application/json">${embed(emptyProgress)}</script>
 <script id="psc-app">${js}</script>
 </body>
 </html>
 `;
 
+// Two editions from the same data: "Allgemein" for everyone (no advanced items) and "Advanced" (all items).
+// Progress is keyed by section/item, so the same browser shares it between both files.
+const EDITIONS = [
+  { id: 'basic', title: 'Allgemein', file: 'Sicherheits-Checkliste.html', levels: ['essential', 'optional'] },
+  { id: 'advanced', title: 'Advanced', file: 'Sicherheits-Checkliste-Advanced.html', levels: ['essential', 'optional', 'advanced'] },
+];
+const only = (levels) => Object.fromEntries(Object.entries(data).map(([lang, secs]) => [lang,
+  secs.map((s) => ({ ...s, items: s.items.filter((i) => levels.includes(i.priority)) })).filter((s) => s.items.length)]));
 mkdirSync(join(root, 'dist'), { recursive: true });
-const out = join(root, 'dist', 'Sicherheits-Checkliste.html');
-writeFileSync(out, html);
-console.log(`Wrote ${out} (${(html.length / 1024).toFixed(0)} KB, ${flat.length} items)`);
+for (const ed of EDITIONS) {
+  const d = only(ed.levels);
+  const out = join(root, 'dist', ed.file);
+  const html = page(ed, d);
+  writeFileSync(out, html);
+  console.log(`Wrote ${out} (${(html.length / 1024).toFixed(0)} KB, ${d.en.flatMap((s) => s.items).length} items)`);
+}
